@@ -1,0 +1,22 @@
+{% load static %}
+<img src="{% static 'inventario/bb2.jpg' %}" alt="My image">
+
+<div>
+  <p> {{object}}</p>
+  <p> {{object.name}}</p>
+  <p>{{object.description}}</p>
+  <p> {{object.fecha}}</p>
+  <p> {{object.user_id}}</p>
+  {{object.pk}}
+  <p> {{object.contador_set.get}}
+  </p>
+</div>
+<a href="{% url 'inventario:list-items' %}"> Items</a>
+
+<form method="post" action="">
+  {%csrf_token%}
+  {% for field in form %}
+            {{field}}
+        {%endfor%}
+    <button type="submit">submit</button>
+</form>

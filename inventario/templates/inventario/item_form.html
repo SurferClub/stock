@@ -1,0 +1,9 @@
+<form method="post" action="{% url 'inventario:create' %}" >
+    {{items}}
+    {% csrf_token %}
+        {% for field in form %}
+            {{field}}
+        {%endfor%}
+    <button type="submit">submit</button>
+</form>
+

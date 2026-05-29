@@ -1,0 +1,24 @@
+
+<div style="background-color: gray; display: flex; flex-direction: row; justify-content: center; ">
+    {% for c in object_list%}
+        <div style="padding: 1.2rem ; width: auto;">
+            <p>
+                <a href="{% url 'inventario:detail' c.pk%}">
+
+                    {{c.name}}
+                </a>
+            </p>
+            <p>
+                {{c.description}} 
+            </p>
+            <p>               
+                {{c.user}}
+            </p>
+            <p>
+                {{c.fecha}}                
+            </p>
+         
+        </div>
+    {%endfor%}
+</div>
+<a href="{% url 'inventario:create' %}"> create</a>

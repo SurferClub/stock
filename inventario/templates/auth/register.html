@@ -1,0 +1,26 @@
+<form method="post" action="{% url 'inventario:login' %}" style=" display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    {% csrf_token %}
+    
+    {% if form %}
+        {%for field in form %}
+            <div class="fieldWrapper">
+                {{field}}
+                
+                <p>
+                    {{field.label}}
+                    
+                </p>
+                <p>
+                   {% if field.errors %}
+                    {{field.errors}}
+                    {{field.help_text}}
+                   {%endif%}
+                </p>
+            </div>        
+        {%endfor%}
+    {% else %}
+        {{form.non_field_errors}}
+    {% endif%}
+    <button type="submit">submit</button>
+    <a href="{% url 'inventario:login-user' %}">Login</a>
+</form>
