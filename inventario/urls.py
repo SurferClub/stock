@@ -1,4 +1,6 @@
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 
 from .views import (Loggin,Login,Logout, DetailItem,
                     ItemCreate,ItemDetail,ItemList,DeleteAll, ContadorView)
@@ -21,4 +23,4 @@ urlpatterns = [
 
 
     path("delete/items/", DeleteAll.as_view(), name="delete"),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

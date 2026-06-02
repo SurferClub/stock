@@ -14,7 +14,7 @@ class ContadorForm(ModelForm):
 class ItemForm(ModelForm):
     class Meta:
         model = Item
-        fields = ["name","description","fecha"]
+        fields = ["name","description","fecha", "img"]
 
     def __init__(self, *args, user, **kwargs):
         self.user = user

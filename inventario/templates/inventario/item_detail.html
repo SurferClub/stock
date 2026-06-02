@@ -1,16 +1,26 @@
+{% extends 'layout.html'%}
+{% comment %}
+<img src="{% static '/{{object.img.path}}/'%}" alt="{{object.img.name}}">
+<img src="/media/img/ensalada15_259793.jpg/" alt="{{object.img.name}}">
+<img src="{% static '/media/img/ensalada15_259793.jpg' %}" alt="{{object.img.name}}">
 {% load static %}
-<img src="{% static 'inventario/bb2.jpg' %}" alt="My image">
+{%endcomment%}
 
-<div>
-  <p> {{object}}</p>
+{% block detail%}
+<div class="container">
+  <div class="div-hero">
+    <img src="/media/{{object.img}}" alt="{{object.img.name}}">
+  </div>
+<div class="card-text">
   <p> {{object.name}}</p>
   <p>{{object.description}}</p>
   <p> {{object.fecha}}</p>
   <p> {{object.user_id}}</p>
-  {{object.pk}}
   <p> {{object.contador_set.get}}
   </p>
 </div>
+</div>
+
 <a href="{% url 'inventario:list-items' %}"> Items</a>
 
 <form method="post" action="">
@@ -20,3 +30,5 @@
         {%endfor%}
     <button type="submit">submit</button>
 </form>
+
+{%endblock detail%}

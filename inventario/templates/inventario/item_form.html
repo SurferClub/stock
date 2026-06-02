@@ -1,4 +1,4 @@
-<form method="post" action="{% url 'inventario:create' %}" >
+<form method="post" action="{% url 'inventario:create' %}"  enctype="multipart/form-data" >
     {{items}}
     {% csrf_token %}
         {% for field in form %}

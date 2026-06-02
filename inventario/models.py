@@ -15,6 +15,8 @@ class Item(models.Model):
     description = models.CharField(max_length=600, null=True)
     fecha = models.DateTimeField('fecha_publicacion', default=timezone.now() )    
     user_id = models.ForeignKey(user, on_delete=models.CASCADE)
+    img = models.FileField(upload_to="img/", default="inventario/bb2.jpg")
+
 
     def get_absolute_url(self):
         from django.urls import reverse_lazy
