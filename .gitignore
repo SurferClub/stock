@@ -3,3 +3,8 @@ db.sqlite3
 /venv
 /static
 /media
+/packages
+/data 
+.dockerignore
+.DJANGO_SECRET_KEY
+**/__pycache__

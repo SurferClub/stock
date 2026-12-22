@@ -1,0 +1,19 @@
+services:
+  server:
+    image: nginx
+    
+    volumes: 
+      - ../config/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../config/data/up1:/data/up1:ro
+      - type: bind
+        source: ../config/logs
+        target: /usr/local/nginx/logs
+        bind:
+          create_host_path: true
+    ports:
+      - 8000:8000
+    depends_on:
+      - web
+    networks:
+      - default
+

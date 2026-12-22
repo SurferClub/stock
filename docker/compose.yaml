@@ -1,0 +1,23 @@
+include:
+  - compose.gniserv.yaml
+  - compose.infra.yaml
+name: batolito
+
+services:
+  web:
+    image: hello
+    build: ../    
+    env_file:
+      - ../.DJANGO_SECRET_KEY
+    networks:
+      - default
+    volumes:
+      - dbe:/app/db.sqlite3
+
+networks:
+  default:
+
+volumes:
+  dbe:
+
+          
