@@ -1,0 +1,12 @@
+on:
+    push:
+        branches:
+            -main
+jobs:
+    docker_push:
+        uses: ./.github/workflows/docker_push.yaml
+        with:
+            repo_name: stock
+            repo_tag: latest
+            user: harley37
+    

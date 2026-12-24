@@ -1,0 +1,45 @@
+on:
+    workflow_call:
+        inputs:
+            user:
+                type: string
+                required: true
+            repo_name:
+                type: string
+                required: true
+            repo_tag:
+                type: string
+
+jobs:
+    docker_push_image:
+        name: A job to say hello docker
+        runs-on: ubuntu-latest
+        environment: 
+            name: dev
+            deployment: false
+
+        steps:
+        # setup docker
+        -   
+            name: setup docker
+            uses: docker/login-action@v4
+            with:
+                username: ${{ secrets.DOCKER_USERNAME }}
+                password: ${{ secrets.DOCKER_PASS }}
+        -
+            name: Checkout
+            uses: actions/checkout@v6
+        -   
+            name: workdir
+            id: dir
+            run: |
+                ls -lah 
+
+        -   
+            name: Build and push
+            uses: docker/build-push-action@v7
+            with:
+                context: .
+                file: ./Dockerfile
+                push: true
+                tags: ${{ inputs.user }}/${{ inputs.repo_name }}:${{ inputs.repo_tag }}
