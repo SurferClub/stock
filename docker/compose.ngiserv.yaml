@@ -11,9 +11,8 @@ services:
         bind:
           create_host_path: true
     ports:
-      - 8000:8000
+      - 80:80
     depends_on:
       - web
-    networks:
-      - default
+
 

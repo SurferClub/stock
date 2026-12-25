@@ -12,7 +12,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,src=uv.lock,dst=uv.lock\
     uv sync --frozen 
 
-RUN uv run manage.py makemigrations && \
+
+RUN mkdir data && \
+    uv run manage.py makemigrations && \
     uv run manage.py migrate
 
 EXPOSE 9000

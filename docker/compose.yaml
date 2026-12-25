@@ -5,7 +5,7 @@ name: batolito
 
 services:
   web:
-    image: hello
+    image: harley37/stock:latest
     build: ../    
     env_file:
       - ../.DJANGO_SECRET_KEY
