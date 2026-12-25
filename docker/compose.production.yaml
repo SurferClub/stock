@@ -1,8 +1,0 @@
-include:
-  - compose.gniserv.yaml
-services:
-  web:
-    image: bbstock
-  
-    env_file:
-      - .DJANGO_SECRET_KEY
