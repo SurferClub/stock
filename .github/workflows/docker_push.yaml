@@ -14,7 +14,7 @@ jobs:
     docker_push_image:
         name: A job to say hello docker
         environment: 
-            name: dev
+            name: new
             deployment: false
         runs-on: ubuntu-latest
 
