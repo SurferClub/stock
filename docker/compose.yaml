@@ -1,5 +1,5 @@
 include:
-  - compose.gniserv.yaml
+  - compose.ngiserv.yaml
   - compose.infra.yaml
 name: batolito
 
