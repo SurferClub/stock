@@ -1,7 +1,7 @@
 on:
     push:
         branches:
-            -main
+            - main
 jobs:
     docker_push:
         uses: ./.github/workflows/docker_push.yaml
