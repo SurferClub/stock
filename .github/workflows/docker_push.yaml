@@ -12,10 +12,10 @@ on:
 
 jobs:
   docker_push_image:
-    name: A job to say hello docker
     environment: 
-      name: new
-      deployment: false
+        name: new
+        deployment: false
+    name: A job to say hello docker
     runs-on: ubuntu-latest
 
     steps:
