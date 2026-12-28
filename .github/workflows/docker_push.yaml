@@ -2,20 +2,20 @@ on:
     workflow_call:
         inputs:
             user:
-                type: string
-                required: true
+              type: string
+              required: true
             repo_name:
-                type: string
-                required: true
+              type: string
+              required: true
             repo_tag:
-                type: string
+              type: string
 
 jobs:
     docker_push_image:
         name: A job to say hello docker
         environment: 
-            name: new
-            deployment: false
+          name: new
+          deployment: false
         runs-on: ubuntu-latest
 
         steps:
