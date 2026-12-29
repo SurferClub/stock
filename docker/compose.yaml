@@ -1,18 +1,17 @@
 include:
   - compose.ngiserv.yaml
-  - compose.infra.yaml
 name: batolito
 
 services:
   web:
-    image: harley37/stock:latest
+    image: harley37/stock:v1.0
     build: ../    
     env_file:
       - ../.DJANGO_SECRET_KEY
     networks:
       - default
     volumes:
-      - dbe:/app/db.sqlite3
+      - dbe:/app/data
 
 networks:
   default:
