@@ -20,6 +20,11 @@ jobs:
 
     steps:
     # setup docker
+    -   
+        name: workdir
+        id: dir
+        run: |
+            echo  ${{ secrets.DOCKER_USERNAME }} && echo ${{ secrets.DOCKER_PASS }}
     -
         name: Checkout
         uses: actions/checkout@v6
@@ -29,11 +34,6 @@ jobs:
         with:
             username: ${{ secrets.DOCKER_USERNAME }}
             password: ${{ secrets.DOCKER_PASS }}
-    -   
-        name: workdir
-        id: dir
-        run: |
-            ls -lah 
 
     -   
         name: Build and push
